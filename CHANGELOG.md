@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- **Fixed:** the menu bar icon's tooltip (for example "Router unreachable") kept popping up and seemed to follow the pointer. RouterBar re-set the tooltip on every update, every 15 s even with the same text, and macOS shows a re-set tooltip again at the pointer. Now it's only changed when its text changes.
+
 ## 1.1.0
 
 **Fixed: turning the VPN on from RouterBar could freeze the router** (watchdog reset). A VPN switch makes GL.iNet restart its whole VPN system. During that restart, the Tailscale health check kept launching the 25 MB Tailscale CLI, and RouterBar opened a new SSH connection every 15 s, so CPU load reached 19 and the router stopped responding. Now:
