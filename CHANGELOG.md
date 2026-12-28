@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- **Fixed:** the menu bar icon's tooltip ("Router unreachable") could stay stuck on screen after the pointer moved away. The 1.1.1 change didn't fix this. The icon no longer has a tooltip; its status is still in the icon and menu, and available to VoiceOver.
+
 ## 1.1.1
 
 - **Fixed:** the menu bar icon's tooltip (for example "Router unreachable") kept popping up and seemed to follow the pointer. RouterBar re-set the tooltip on every update, every 15 s even with the same text, and macOS shows a re-set tooltip again at the pointer. Now it's only changed when its text changes.

@@ -50,10 +50,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             DispatchQueue.main.async {
                 guard let self else { return }
                 self.animator.update(state: self.model.led, reachable: self.model.reachable)
-                // Only touch the tooltip when its text changes: re-setting it (even to the same
-                // text) makes macOS show it again at the pointer, so it seemed to follow the mouse.
-                let tip = self.model.reachable ? (self.model.led?.title ?? "RouterBar") : "Router unreachable"
-                if self.item.button?.toolTip != tip { self.item.button?.toolTip = tip }
+                // No tooltip on purpose: macOS could leave the status item's tooltip window stuck on
+                // screen after the pointer left. VoiceOver gets the same text instead.
+                self.item.button?.setAccessibilityLabel(
+                    "RouterBar: " + (self.model.reachable ? (self.model.led?.title ?? "connected") : "Router unreachable"))
             }
         }.store(in: &subs)
     }
